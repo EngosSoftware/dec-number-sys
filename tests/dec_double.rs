@@ -5,21 +5,21 @@
 use dec_number_sys::*;
 
 macro_rules! c {
-  () => {
-    &mut dec_context_64()
-  };
+    () => {
+        &mut dec_context_64()
+    };
 }
 
 macro_rules! n {
-  ($s:expr) => {
-    dec_double_from_string(stringify!($s), c!())
-  };
+    ($s:expr) => {
+        dec_double_from_string(stringify!($s), c!())
+    };
 }
 
 macro_rules! s {
-  ($v:expr) => {
-    dec_double_to_string(&$v)
-  };
+    ($v:expr) => {
+        dec_double_to_string(&$v)
+    };
 }
 
 /*
@@ -195,29 +195,32 @@ fn test_dec_double_to_integral_value() {
 
 #[test]
 fn test_dec_double_add() {
-  assert_eq!("9.05", s!(dec_double_add(&n!(5.75), &n!(3.3), c!())));
+    assert_eq!("9.05", s!(dec_double_add(&n!(5.75), &n!(3.3), c!())));
 }
 
 #[test]
 fn test_dec_double_constants() {
-  // zero
-  assert_eq!("[22 38 00 00 00 00 00 00]", format!("{:?}", n!(0)));
-  assert_eq!("[22 38 00 00 00 00 00 00]", format!("{:?}", DEC_DOUBLE_ZERO));
+    // zero
+    assert_eq!("[22 38 00 00 00 00 00 00]", format!("{:?}", n!(0)));
+    assert_eq!(
+        "[22 38 00 00 00 00 00 00]",
+        format!("{:?}", DEC_DOUBLE_ZERO)
+    );
 }
 
 #[test]
 #[allow(clippy::clone_on_copy)]
 fn test_dec_double_copy_clone() {
-  let n1 = n!(1.2345);
-  let n2 = n1;
-  let n3 = n1.clone();
-  assert_eq!("1.2345", s!(n2));
-  assert_eq!("1.2345", s!(n3));
+    let n1 = n!(1.2345);
+    let n2 = n1;
+    let n3 = n1.clone();
+    assert_eq!("1.2345", s!(n2));
+    assert_eq!("1.2345", s!(n3));
 }
 
 #[test]
 fn test_dec_double_zero() {
-  let mut n = n!(-0.75);
-  dec_double_zero(&mut n);
-  assert_eq!("0", s!(n));
+    let mut n = n!(-0.75);
+    dec_double_zero(&mut n);
+    assert_eq!("0", s!(n));
 }
