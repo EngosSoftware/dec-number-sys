@@ -12,7 +12,7 @@
 [build-badge]: https://github.com/wisbery/dec-number-sys/actions/workflows/build.yml/badge.svg
 [docs-badge]: https://docs.rs/dec-number-sys/badge.svg
 [docs-url]: https://docs.rs/dec-number-sys
-[cov-badge]: https://img.shields.io/badge/coverage-99%25%20%E2%94%82%2099%25%20%E2%94%82%2098%25-21b577.svg
+[cov-badge]: https://img.shields.io/badge/coverage-100%25-21b577.svg
 [license-badge]: https://img.shields.io/badge/license-MIT_OR_Apache--2.0-9370DB.svg
 [human-badge]: https://img.shields.io/badge/made_by-HUMAN-F5DEB3.svg
 
