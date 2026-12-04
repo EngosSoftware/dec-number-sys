@@ -1,15 +1,25 @@
 [package]
 name = "dec-number-sys"
-version = "0.1.0"
-authors = ["Dariusz Depta <wisbery@users.noreply.github.com>"]
+version = "0.1.1"
+authors = ["Dariusz Depta <depta@engos.de>"]
 description = "Rust bindings for The decNumber C library by IBM Fellow Mike Cowlishaw"
 documentation = "https://docs.rs/dec-number-sys"
-repository = "https://github.com/wisbery/dec-number-sys.git"
+repository = "https://github.com/EngosSoftware/dec-number-sys.git"
 keywords = ["decimal", "floating", "point", "arithmetic"]
 categories = ["api-bindings"]
+license = "MIT OR Apache-2.0"
 rust-version = "1.85.0"
 edition = "2024"
-license = "MIT OR Apache-2.0"
+include = [
+    "src/**",
+    "tests/**",
+    "docs/**/*.rs.md",
+    "Cargo.lock",
+    "Cargo.toml",
+    "LICENSE*",
+    "NOTICE",
+    "README.md"
+]
 
 [dependencies]
 libc = "0.2.191"

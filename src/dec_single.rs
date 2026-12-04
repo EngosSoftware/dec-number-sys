@@ -35,8 +35,11 @@ pub const DEC_SINGLE_ZERO: DecSingle = {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub union DecSingle {
+    /// As 4 bytes.
     pub bytes: [u8; DEC_SINGLE_BYTES],
+    /// As 2 shorts.
     pub shorts: [u16; DEC_SINGLE_BYTES / 2],
+    /// As 1 word.
     pub words: [u32; DEC_SINGLE_BYTES / 4],
 }
 

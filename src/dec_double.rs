@@ -35,9 +35,13 @@ pub const DEC_DOUBLE_ZERO: DecDouble = {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub union DecDouble {
+    /// As 8 bytes.
     pub bytes: [u8; DEC_DOUBLE_BYTES],
+    /// As 4 shorts.
     pub shorts: [u16; DEC_DOUBLE_BYTES / 2],
+    /// As 2 words.
     pub words: [u32; DEC_DOUBLE_BYTES / 4],
+    /// As 1 long.
     pub longs: [u64; DEC_DOUBLE_BYTES / 8],
 }
 

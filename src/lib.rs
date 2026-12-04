@@ -1,4 +1,7 @@
-//! Rust bindings for **The decNumber C library** by IBM Fellow Mike Cowlishaw.
+#![deny(missing_docs)]
+#![deny(rustdoc::broken_intra_doc_links)]
+#![deny(rustdoc::missing_crate_level_docs)]
+#![doc = include_str!("../docs/lib.rs.md")]
 
 extern crate libc;
 

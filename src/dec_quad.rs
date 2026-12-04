@@ -206,9 +206,13 @@ pub const DEC_QUAD_BILLION: DecQuad = {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub union DecQuad {
+    /// As 16 bytes.
     pub bytes: [u8; DEC_QUAD_BYTES],
+    /// As 8 shorts.
     pub shorts: [u16; DEC_QUAD_BYTES / 2],
+    /// As 4 words.
     pub words: [u32; DEC_QUAD_BYTES / 4],
+    /// As 2 longs.
     pub longs: [u64; DEC_QUAD_BYTES / 8],
 }
 
