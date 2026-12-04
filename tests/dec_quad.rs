@@ -310,14 +310,10 @@ fn test_dec_quad_get_coefficient() {
 
 #[test]
 fn test_dec_quad_get_exponent() {
-    assert_eq!(
-        "4.0000000000000000000000E-6154",
-        s!(dec_quad_get_exponent(&n!(1)))
-    );
-    assert_eq!(
-        "4.0000000000000000000000E-6154",
-        s!(dec_quad_get_exponent(&n!(10000)))
-    );
+    assert_eq!(0, dec_quad_get_exponent(&n!(1)));
+    assert_eq!(0, dec_quad_get_exponent(&n!(10000)));
+    assert_eq!(25, dec_quad_get_exponent(&n!(1e25)));
+    assert_eq!(-3, dec_quad_get_exponent(&n!(1e-3)));
 }
 
 #[test]

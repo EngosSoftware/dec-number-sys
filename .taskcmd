@@ -23,7 +23,7 @@
 
   .bench
     .desc Runs benchmarks
-    .cmd cargo +nightly bench -q | grep 'test bench_'
+    .cmd cargo {{RUST_NIGHTLY}} bench -q | grep 'test bench_'
 
   .clean
     .desc Cleans all targets

@@ -114,7 +114,7 @@ unsafe extern "C" {
     /// Unsafe binding to *decQuadGetCoefficient* function.
     pub fn decQuadGetCoefficient(dq1: *const DecQuad, bcd: *const c_uchar) -> c_int;
     /// Unsafe binding to *decQuadGetExponent* function.
-    pub fn decQuadGetExponent(dq1: *const DecQuad) -> DecQuad;
+    pub fn decQuadGetExponent(dq1: *const DecQuad) -> c_int;
     /// Unsafe binding to *decQuadInvert* function.
     pub fn decQuadInvert(
         dq: *mut DecQuad,

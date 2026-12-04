@@ -470,7 +470,7 @@ pub fn dec_quad_get_coefficient(x: &DecQuad, bcd: &mut [u8; DEC_QUAD_PMAX]) -> c
 
 /// Safe binding to *decQuadGetExponent* function.
 #[must_use]
-pub fn dec_quad_get_exponent(x: &DecQuad) -> DecQuad {
+pub fn dec_quad_get_exponent(x: &DecQuad) -> c_int {
     unsafe { decQuadGetExponent(x) }
 }
 
