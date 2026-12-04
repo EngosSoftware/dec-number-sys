@@ -6,7 +6,7 @@ use crate::{
     decQuadCompare, decQuadCompareSignal, decQuadCompareTotal, decQuadCompareTotalMag, decQuadCopy,
     decQuadCopyAbs, decQuadCopyNegate, decQuadCopySign, decQuadDigits, decQuadDivide,
     decQuadDivideInteger, decQuadFMA, decQuadFromBCD, decQuadFromInt32, decQuadFromString,
-    decQuadFromUInt32, decQuadFromWider, decQuadGetCoefficient, decQuadGetExponent, decQuadInvert,
+    decQuadFromUInt32, decQuadGetCoefficient, decQuadGetExponent, decQuadInvert,
     decQuadIsCanonical, decQuadIsFinite, decQuadIsInfinite, decQuadIsInteger, decQuadIsLogical,
     decQuadIsNaN, decQuadIsNegative, decQuadIsNormal, decQuadIsPositive, decQuadIsSignaling,
     decQuadIsSignalling, decQuadIsZero, decQuadMinus, decQuadMultiply, decQuadPlus,
@@ -450,15 +450,6 @@ pub fn dec_quad_from_u32(n: u32) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
         decQuadFromUInt32(&raw mut dq, n);
-    }
-    dq
-}
-
-/// Safe binding to *decQuadFromWider* function.
-pub fn dec_quad_from_wider(dq1: &DecQuad, dc: &mut DecContext) -> DecQuad {
-    let mut dq = DEC_QUAD_ZERO;
-    unsafe {
-        decQuadFromWider(&raw mut dq, dq1, dc);
     }
     dq
 }

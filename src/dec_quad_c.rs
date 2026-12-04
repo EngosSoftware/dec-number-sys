@@ -105,12 +105,6 @@ unsafe extern "C" {
     ) -> *mut DecQuad;
     /// Unsafe binding to *decQuadFromUInt32* function.
     pub fn decQuadFromUInt32(dq: *mut DecQuad, n: c_uint) -> *mut DecQuad;
-    /// Unsafe binding to *decQuadFromWider* function.
-    pub fn decQuadFromWider(
-        dq: *mut DecQuad,
-        dq1: *const DecQuad,
-        dc: *mut DecContext,
-    ) -> *mut DecQuad;
     /// Unsafe binding to *decQuadGetCoefficient* function.
     pub fn decQuadGetCoefficient(dq1: *const DecQuad, bcd: *const c_uchar) -> c_int;
     /// Unsafe binding to *decQuadGetExponent* function.

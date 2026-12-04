@@ -291,11 +291,6 @@ fn test_dec_quad_from_u32() {
     assert_eq!("12", s!(dec_quad_from_u32(12)));
 }
 
-// #[test]
-// fn test_dec_quad_from_wider() {
-//   assert_eq!("12", s!(dec_quad_from_wider(&n!(10), c!())));
-// }
-
 #[test]
 fn test_dec_quad_get_coefficient() {
     assert_eq!(
