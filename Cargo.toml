@@ -11,6 +11,7 @@ license = "MIT OR Apache-2.0"
 rust-version = "1.85.0"
 edition = "2024"
 include = [
+    "build.rs",
     "src/**",
     "tests/**",
     "benches/**",
