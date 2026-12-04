@@ -69,6 +69,11 @@
     .desc Runs pedantic linter
     .cmd cargo {{RUST_NIGHTLY}} clippy --all-targets -- -D warnings -W clippy::pedantic -W clippy::nursery -W clippy::cargo
 
+  .readme
+    .desc Regenerates README.md file
+    .cmd magg readme
+    .task cov-badge
+
   .release
     .desc Builds the library in release mode
     .cmd cargo {{RUST_TOOLCHAIN}} build --release
