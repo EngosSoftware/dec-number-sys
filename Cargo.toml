@@ -13,6 +13,7 @@ edition = "2024"
 include = [
     "src/**",
     "tests/**",
+    "benches/**",
     "docs/**/*.rs.md",
     "Cargo.lock",
     "Cargo.toml",
