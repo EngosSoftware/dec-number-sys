@@ -12,6 +12,7 @@ rust-version = "1.85.0"
 edition = "2024"
 include = [
     "build.rs",
+    "decNumber-icu-368/**",
     "src/**",
     "tests/**",
     "benches/**",
