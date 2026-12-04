@@ -3,7 +3,7 @@
 use crate::DecContext;
 use libc::{c_char, c_uint};
 
-extern "C" {
+unsafe extern "C" {
     /// Unsafe binding to *decContextDefault* function.
     pub fn decContextDefault(dc: *mut DecContext, kind: i32) -> *mut DecContext;
     /// Unsafe binding to *decContextGetStatus* function.

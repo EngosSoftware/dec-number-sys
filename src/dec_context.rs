@@ -1,6 +1,8 @@
 //! Safe bindings for decimal context.
 
-use crate::dec_context_c::*;
+use crate::{
+    decContextDefault, decContextGetStatus, decContextStatusToString, decContextZeroStatus,
+};
 use std::ffi::CStr;
 
 /// Initializes context to ANSI X3-274 defaults.
@@ -36,10 +38,11 @@ pub struct DecContext {
 }
 
 /// Returns decimal context initialized with maximum specified number of digits.
+#[must_use]
 pub fn dec_context_base(digits: i32) -> DecContext {
     let mut context = DecContext::default();
     unsafe {
-        decContextDefault(&mut context, DEC_INIT_BASE);
+        decContextDefault(&raw mut context, DEC_INIT_BASE);
         context.digits = digits;
         context.traps = 0;
     }
@@ -47,40 +50,44 @@ pub fn dec_context_base(digits: i32) -> DecContext {
 }
 
 /// Returns decimal context initialized for 32-bit decimals.
+#[must_use]
 pub fn dec_context_32() -> DecContext {
     let mut context = DecContext::default();
     unsafe {
-        decContextDefault(&mut context, DEC_INIT_DECIMAL32);
+        decContextDefault(&raw mut context, DEC_INIT_DECIMAL32);
         context.traps = 0;
     }
     context
 }
 
 /// Returns decimal context initialized for 64-bit decimals.
+#[must_use]
 pub fn dec_context_64() -> DecContext {
     let mut context = DecContext::default();
     unsafe {
-        decContextDefault(&mut context, DEC_INIT_DECIMAL64);
+        decContextDefault(&raw mut context, DEC_INIT_DECIMAL64);
         context.traps = 0;
     }
     context
 }
 
 /// Returns decimal context initialized for 128-bit decimals.
+#[must_use]
 pub fn dec_context_128() -> DecContext {
     let mut context = DecContext::default();
     unsafe {
-        decContextDefault(&mut context, DEC_INIT_DECIMAL128);
+        decContextDefault(&raw mut context, DEC_INIT_DECIMAL128);
         context.traps = 0;
     }
     context
 }
 
 /// Safe binding to *decContextDefault* function.
+#[must_use]
 pub fn dec_context_default(kind: i32) -> DecContext {
     unsafe {
         let mut context = DecContext::default();
-        decContextDefault(&mut context, kind);
+        decContextDefault(&raw mut context, kind);
         context.traps = 0;
         context
     }

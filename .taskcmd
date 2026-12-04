@@ -1,0 +1,87 @@
+.note These task definitions require TaskCommander.
+      Install it using cargo:
+      `cargo install task-commander`
+
+.vars
+  .RUST_TOOLCHAIN +1.85.0
+  .RUST_NIGHTLY +nightly
+
+.tasks
+
+  .all
+    .task clean
+    .task build
+    .task clippy
+    .task pedantic
+    .task test
+    .task doc
+    .task cov
+
+  .build
+    .desc Builds the library in debug mode
+    .cmd cargo {{RUST_TOOLCHAIN}} build
+
+  .bench
+    .desc Runs benchmarks
+    .cmd cargo +nightly bench -q | grep 'test bench_'
+
+  .clean
+    .desc Cleans all targets
+    .cmd cargo {{RUST_TOOLCHAIN}} clean
+
+  .clippy
+    .desc Runs linter for all targets
+    .cmd cargo {{RUST_TOOLCHAIN}} clippy
+
+  .cov
+    .desc Generates code coverage report in text format
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --no-cfg-coverage
+
+  .cov-html
+    .desc Generates code coverage report in HTML format
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --no-cfg-coverage --html
+
+  .cov-html-open
+    .desc Generates code coverage report in HTML and opens in browser
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --no-cfg-coverage --html --open
+
+  .cov-badge
+    .desc Generates code coverage badge
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --no-cfg-coverage --json --summary-only | coverio --tag cov-badge
+
+  .doc
+    .desc Generates the documentation
+    .cmd cargo {{RUST_TOOLCHAIN}} doc --document-private-items --no-deps
+
+  .doc-open
+    .desc Generates and opens the documentation in browser
+    .cmd cargo {{RUST_TOOLCHAIN}} doc --document-private-items --no-deps --open
+
+  .fmt
+    .desc Runs the code formatter
+    .cmd cargo {{RUST_TOOLCHAIN}} fmt
+
+  .pedantic
+    .desc Runs pedantic linter
+    .cmd cargo {{RUST_NIGHTLY}} clippy --all-targets -- -D warnings -W clippy::pedantic -W clippy::nursery -W clippy::cargo
+
+  .release
+    .desc Builds the library in release mode
+    .cmd cargo {{RUST_TOOLCHAIN}} build --release
+
+  .test
+    .desc Tests the library in debug mode
+    .cmd cargo {{RUST_TOOLCHAIN}} test
+
+  .testn
+    .desc Runs tests in debug mode using nextest
+    .cmd cargo {{RUST_TOOLCHAIN}} nextest run --no-fail-fast
+
+  .targets
+    .desc Builds release version for multiple targets
+    .cmd cargo {{RUST_TOOLCHAIN}} build --release --target=x86_64-unknown-linux-gnu
+    .cmd cargo {{RUST_TOOLCHAIN}} build --release --target=x86_64-unknown-linux-musl

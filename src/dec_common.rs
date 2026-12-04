@@ -1,7 +1,7 @@
 //! Common definitions.
 
 /// Sign mask.
-pub const DEC_FLOAT_SIGN: i32 = -2147483648; // 0x80000000
+pub const DEC_FLOAT_SIGN: i32 = -2_147_483_648; // 0x80000000
 
 /// Maximum precision (digits) for 128-bit decimals.
 pub const DEC_QUAD_PMAX: usize = 34;
@@ -31,6 +31,7 @@ pub const DEC_ROUND_FLOOR: u32 = 6;
 pub const DEC_ROUND_05UP: u32 = 7;
 
 /// Converts unsigned integer into BCD representation.
+#[must_use]
 pub fn bcd(n: u128) -> Vec<u8> {
     let mut v = n;
     let mut digits = Vec::<u8>::with_capacity(60);
@@ -46,8 +47,9 @@ pub fn bcd(n: u128) -> Vec<u8> {
 }
 
 /// Converts unsigned integer into BCD representation
-/// with maximum digits that fit into [DecQuad](crate::DecQuad).
-pub fn bcd_quad(n: u128) -> [u8; DEC_QUAD_PMAX] {
+/// with maximum digits that fit into [`DecQuad`](crate::DecQuad).
+#[must_use]
+pub const fn bcd_quad(n: u128) -> [u8; DEC_QUAD_PMAX] {
     let mut v = n;
     let mut digits = [0; DEC_QUAD_PMAX];
     let mut index = digits.len() - 1;

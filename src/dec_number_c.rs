@@ -3,7 +3,7 @@
 use crate::{DecContext, DecNumber};
 use libc::{c_char, c_int, c_uchar, c_uint};
 
-extern "C" {
+unsafe extern "C" {
     /// Unsafe binding to *decNumberAdd* function.
     pub fn decNumberAdd(
         dn: *mut DecNumber,

@@ -2,7 +2,7 @@
 
 use crate::{DecContext, DecDouble, DecNumber, DecQuad, DecSingle};
 
-extern "C" {
+unsafe extern "C" {
     /// Unsafe binding to *decimal32ToNumber* function.
     pub fn decimal32ToNumber(ds: *const DecSingle, dn: *mut DecNumber) -> *mut DecNumber;
     /// Unsafe binding to *decimal32FromNumber* function.

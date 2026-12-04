@@ -1,17 +1,18 @@
 [package]
 name = "dec-number-sys"
-version = "0.0.28"
+version = "0.1.0"
 authors = ["Dariusz Depta <wisbery@users.noreply.github.com>"]
 description = "Rust bindings for The decNumber C library by IBM Fellow Mike Cowlishaw"
 documentation = "https://docs.rs/dec-number-sys"
 repository = "https://github.com/wisbery/dec-number-sys.git"
 keywords = ["decimal", "floating", "point", "arithmetic"]
 categories = ["api-bindings"]
+rust-version = "1.85.0"
+edition = "2024"
 license = "MIT OR Apache-2.0"
-edition = "2021"
 
 [dependencies]
-libc = "0.2.149"
+libc = "0.2.191"
 
 [build-dependencies]
-cc = "1.0.83"
+cc = "1.12.0"

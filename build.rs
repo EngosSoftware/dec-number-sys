@@ -7,6 +7,7 @@ fn main() {
     };
     cc::Build::new()
         .define("DECLITEND", Some(target_endian))
+        .flag_if_supported("-Wno-unused-but-set-variable")
         .file("./decNumber-icu-368/decimal128.c")
         .file("./decNumber-icu-368/decimal64.c")
         .file("./decNumber-icu-368/decimal32.c")

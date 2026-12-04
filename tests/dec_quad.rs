@@ -1,4 +1,4 @@
-//! [DecQuad] smoke tests.
+//! [`DecQuad`] smoke tests.
 //!
 //! The purpose of smoke tests is to verify if bindings compile properly.
 
@@ -123,7 +123,7 @@ fn test_dec_quad_constants() {
     );
     assert_eq!(
         "[22 08 00 00 00 00 00 00 00 00 00 00 00 00 00 00]",
-        format!("{:?}", DEC_QUAD_ZERO)
+        format!("{DEC_QUAD_ZERO:?}")
     );
     // one
     assert_eq!(
@@ -132,7 +132,7 @@ fn test_dec_quad_constants() {
     );
     assert_eq!(
         "[22 08 00 00 00 00 00 00 00 00 00 00 00 00 00 01]",
-        format!("{:?}", DEC_QUAD_ONE)
+        format!("{DEC_QUAD_ONE:?}")
     );
     // two
     assert_eq!(
@@ -141,7 +141,7 @@ fn test_dec_quad_constants() {
     );
     assert_eq!(
         "[22 08 00 00 00 00 00 00 00 00 00 00 00 00 00 02]",
-        format!("{:?}", DEC_QUAD_TWO)
+        format!("{DEC_QUAD_TWO:?}")
     );
     // ten
     assert_eq!(
@@ -150,7 +150,7 @@ fn test_dec_quad_constants() {
     );
     assert_eq!(
         "[22 08 00 00 00 00 00 00 00 00 00 00 00 00 00 10]",
-        format!("{:?}", DEC_QUAD_TEN)
+        format!("{DEC_QUAD_TEN:?}")
     );
     // hundred
     assert_eq!(
@@ -159,7 +159,7 @@ fn test_dec_quad_constants() {
     );
     assert_eq!(
         "[22 08 00 00 00 00 00 00 00 00 00 00 00 00 00 80]",
-        format!("{:?}", DEC_QUAD_HUNDRED)
+        format!("{DEC_QUAD_HUNDRED:?}")
     );
     // thousand
     assert_eq!(
@@ -168,7 +168,7 @@ fn test_dec_quad_constants() {
     );
     assert_eq!(
         "[22 08 00 00 00 00 00 00 00 00 00 00 00 00 04 00]",
-        format!("{:?}", DEC_QUAD_THOUSAND)
+        format!("{DEC_QUAD_THOUSAND:?}")
     );
     // million
     assert_eq!(
@@ -177,7 +177,7 @@ fn test_dec_quad_constants() {
     );
     assert_eq!(
         "[22 08 00 00 00 00 00 00 00 00 00 00 00 10 00 00]",
-        format!("{:?}", DEC_QUAD_MILLION)
+        format!("{DEC_QUAD_MILLION:?}")
     );
     // billion
     assert_eq!(
@@ -186,7 +186,7 @@ fn test_dec_quad_constants() {
     );
     assert_eq!(
         "[22 08 00 00 00 00 00 00 00 00 00 00 40 00 00 00]",
-        format!("{:?}", DEC_QUAD_BILLION)
+        format!("{DEC_QUAD_BILLION:?}")
     );
 }
 
@@ -303,7 +303,7 @@ fn test_dec_quad_get_coefficient() {
         dec_quad_get_coefficient(&n!(1), &mut bcd_quad(u128::MAX))
     );
     assert_eq!(
-        -2147483648,
+        -2_147_483_648,
         dec_quad_get_coefficient(&n!(-1), &mut bcd_quad(u128::MAX))
     );
 }
@@ -489,7 +489,7 @@ fn test_dec_quad_to_uint32() {
     assert_eq!(1, dec_quad_to_uint32(&n!(0.5), c!(), DEC_ROUND_HALF_UP));
     assert_eq!(0, dec_quad_to_uint32(&n!(0.4), c!(), DEC_ROUND_HALF_UP));
     assert_eq!(
-        4294967295,
+        4_294_967_295,
         dec_quad_to_uint32(&n!(4294967295), c!(), DEC_ROUND_DOWN)
     );
     let ctx = &mut dec_context_128();

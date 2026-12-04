@@ -1,4 +1,4 @@
-//! [DecQuad] smoke tests.
+//! [`DecQuad`] smoke tests.
 //!
 //! The purpose of smoke tests is to verify if bindings compile properly.
 
@@ -202,10 +202,7 @@ fn test_dec_double_add() {
 fn test_dec_double_constants() {
     // zero
     assert_eq!("[22 38 00 00 00 00 00 00]", format!("{:?}", n!(0)));
-    assert_eq!(
-        "[22 38 00 00 00 00 00 00]",
-        format!("{:?}", DEC_DOUBLE_ZERO)
-    );
+    assert_eq!("[22 38 00 00 00 00 00 00]", format!("{DEC_DOUBLE_ZERO:?}"));
 }
 
 #[test]

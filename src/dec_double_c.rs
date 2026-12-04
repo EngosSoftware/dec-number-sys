@@ -3,7 +3,7 @@
 use crate::{DecContext, DecDouble};
 use libc::c_char;
 
-extern "C" {
+unsafe extern "C" {
     /// Unsafe binding to *decDoubleAdd* function.
     pub fn decDoubleAdd(
         dd: *mut DecDouble,

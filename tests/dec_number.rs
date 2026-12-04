@@ -1,4 +1,4 @@
-//! [DecNumber] smoke tests.
+//! [`DecNumber`] smoke tests.
 //!
 //! The purpose of smoke tests is to verify if bindings compile properly.
 
@@ -45,7 +45,7 @@ fn test_dec_quad_constants() {
     );
     assert_eq!(
         "DecNumber { digits: 1, exponent: 0, bits: 0, lsu: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }",
-        format!("{:?}", DEC_NUMBER_ZERO)
+        format!("{DEC_NUMBER_ZERO:?}")
     );
     // one
     assert_eq!(
@@ -54,7 +54,7 @@ fn test_dec_quad_constants() {
     );
     assert_eq!(
         "DecNumber { digits: 1, exponent: 0, bits: 0, lsu: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }",
-        format!("{:?}", DEC_NUMBER_ONE)
+        format!("{DEC_NUMBER_ONE:?}")
     );
     // two
     assert_eq!(
@@ -63,7 +63,7 @@ fn test_dec_quad_constants() {
     );
     assert_eq!(
         "DecNumber { digits: 1, exponent: 0, bits: 0, lsu: [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }",
-        format!("{:?}", DEC_NUMBER_TWO)
+        format!("{DEC_NUMBER_TWO:?}")
     );
     // ten
     assert_eq!(
@@ -72,17 +72,17 @@ fn test_dec_quad_constants() {
     );
     assert_eq!(
         "DecNumber { digits: 2, exponent: 0, bits: 0, lsu: [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }",
-        format!("{:?}", DEC_NUMBER_TEN)
+        format!("{DEC_NUMBER_TEN:?}")
     );
     // hundred
     assert_eq!(
-    "DecNumber { digits: 3, exponent: 0, bits: 0, lsu: [100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }",
-    format!("{:?}", n!(100))
-  );
+        "DecNumber { digits: 3, exponent: 0, bits: 0, lsu: [100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }",
+        format!("{:?}", n!(100))
+    );
     assert_eq!(
-    "DecNumber { digits: 3, exponent: 0, bits: 0, lsu: [100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }",
-    format!("{:?}", DEC_NUMBER_HUNDRED)
-  );
+        "DecNumber { digits: 3, exponent: 0, bits: 0, lsu: [100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }",
+        format!("{DEC_NUMBER_HUNDRED:?}")
+    );
     // thousand
     assert_eq!(
         "DecNumber { digits: 4, exponent: 0, bits: 0, lsu: [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }",
@@ -90,7 +90,7 @@ fn test_dec_quad_constants() {
     );
     assert_eq!(
         "DecNumber { digits: 4, exponent: 0, bits: 0, lsu: [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }",
-        format!("{:?}", DEC_NUMBER_THOUSAND)
+        format!("{DEC_NUMBER_THOUSAND:?}")
     );
     // million
     assert_eq!(
@@ -99,7 +99,7 @@ fn test_dec_quad_constants() {
     );
     assert_eq!(
         "DecNumber { digits: 7, exponent: 0, bits: 0, lsu: [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0] }",
-        format!("{:?}", DEC_NUMBER_MILLION)
+        format!("{DEC_NUMBER_MILLION:?}")
     );
     // billion
     assert_eq!(
@@ -108,7 +108,7 @@ fn test_dec_quad_constants() {
     );
     assert_eq!(
         "DecNumber { digits: 10, exponent: 0, bits: 0, lsu: [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0] }",
-        format!("{:?}", DEC_NUMBER_BILLION)
+        format!("{DEC_NUMBER_BILLION:?}")
     );
 }
 

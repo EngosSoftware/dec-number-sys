@@ -1,4 +1,4 @@
-//! [DecQuad] smoke tests.
+//! [`DecQuad`] smoke tests.
 //!
 //! The purpose of smoke tests is to verify if bindings compile properly.
 
@@ -162,7 +162,7 @@ fn test_dec_single_to_integral_value() {
 fn test_dec_single_constants() {
     // zero
     assert_eq!("[22 50 00 00]", format!("{:?}", n!(0)));
-    assert_eq!("[22 50 00 00]", format!("{:?}", DEC_SINGLE_ZERO));
+    assert_eq!("[22 50 00 00]", format!("{DEC_SINGLE_ZERO:?}"));
 }
 
 #[test]

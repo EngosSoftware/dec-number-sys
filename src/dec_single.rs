@@ -1,22 +1,21 @@
 //! Safe bindings for 32-bit decimal.
 
 use crate::dec_context::DecContext;
-use crate::dec_single_c::*;
+use crate::{decSingleFromString, decSingleToString, decSingleZero};
 use libc::c_char;
 use std::ffi::{CStr, CString};
 use std::fmt::Debug;
 
-/// Length in bytes of [DecSingle] union.
+/// Length in bytes of [`DecSingle`] union.
 pub const DEC_SINGLE_BYTES: usize = 4;
 
-/// Maximum length of the [DecSingle] string.
+/// Maximum length of the [`DecSingle`] string.
 pub const DEC_SINGLE_STRING: usize = 16;
 
-/// Buffer for [DecSingle] string.
+/// Buffer for [`DecSingle`] string.
 pub const DEC_SINGLE_STRING_BUFFER: [c_char; DEC_SINGLE_STRING] = [0; DEC_SINGLE_STRING];
 
-/// Convenient constant for [DecSingle] equal to positive zero.
-
+/// Convenient constant for [`DecSingle`] equal to positive zero.
 pub const DEC_SINGLE_ZERO: DecSingle = {
     #[cfg(target_endian = "little")]
     {
@@ -42,21 +41,21 @@ pub union DecSingle {
 }
 
 impl Default for DecSingle {
-    /// The default value for [DecSingle] is positive zero.
+    /// The default value for [`DecSingle`] is positive zero.
     fn default() -> Self {
         DEC_SINGLE_ZERO
     }
 }
 
 impl Debug for DecSingle {
-    /// Converts [DecSingle] to a string in the form of hexadecimal bytes separated with spaces.
+    /// Converts [`DecSingle`] to a string in the form of hexadecimal bytes separated with spaces.
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(
             f,
             "[{}]",
             (0..DEC_SINGLE_BYTES)
                 .rev()
-                .fold("".to_string(), |s, i| format!("{} {:02X}", s, unsafe {
+                .fold(String::new(), |s, i| format!("{} {:02X}", s, unsafe {
                     self.bytes[i]
                 }))
                 .trim_start()
@@ -65,21 +64,26 @@ impl Debug for DecSingle {
 }
 
 /// Safe binding to *decSingleFromString* function.
+///
+/// # Panics
+///
+/// This function will panic when allocating string fails.
 pub fn dec_single_from_string(s: &str, dc: &mut DecContext) -> DecSingle {
     let c_s = CString::new(s).unwrap();
     let mut ds = DEC_SINGLE_ZERO;
     unsafe {
-        decSingleFromString(&mut ds, c_s.as_ptr(), dc);
+        decSingleFromString(&raw mut ds, c_s.as_ptr(), dc);
     }
     ds
 }
 
 /// Safe binding to *decSingleToString* function.
+#[must_use]
 pub fn dec_single_to_string(ds1: &DecSingle) -> String {
     unsafe {
         let mut buf = DEC_SINGLE_STRING_BUFFER;
-        decSingleToString(ds1, buf.as_mut_ptr() as *mut c_char);
-        CStr::from_ptr(buf.as_ptr() as *const c_char)
+        decSingleToString(ds1, buf.as_mut_ptr().cast::<c_char>());
+        CStr::from_ptr(buf.as_ptr().cast::<c_char>())
             .to_string_lossy()
             .into_owned()
     }

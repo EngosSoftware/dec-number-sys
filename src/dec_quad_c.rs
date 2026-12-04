@@ -3,7 +3,7 @@
 use crate::{DecContext, DecQuad};
 use libc::{c_char, c_int, c_uchar, c_uint};
 
-extern "C" {
+unsafe extern "C" {
     /// Unsafe binding to *decQuadAbs* function.
     pub fn decQuadAbs(dq: *mut DecQuad, dq1: *const DecQuad, dc: *mut DecContext) -> *mut DecQuad;
     /// Unsafe binding to *decQuadAdd* function.
@@ -147,7 +147,7 @@ extern "C" {
     pub fn decQuadIsZero(arg1: *const DecQuad) -> c_uint;
     /// Unsafe binding to *decQuadMinus* function.
     pub fn decQuadMinus(dq: *mut DecQuad, dq1: *const DecQuad, dc: *mut DecContext)
-        -> *mut DecQuad;
+    -> *mut DecQuad;
     /// Unsafe binding to *decQuadMultiply* function.
     pub fn decQuadMultiply(
         dq: *mut DecQuad,

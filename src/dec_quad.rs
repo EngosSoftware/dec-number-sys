@@ -1,23 +1,32 @@
 //! Safe bindings for 128-bit decimal.
 
 use crate::dec_context::DecContext;
-use crate::dec_quad_c::*;
-use crate::{DEC_FLOAT_SIGN, DEC_QUAD_PMAX};
+use crate::{
+    DEC_FLOAT_SIGN, DEC_QUAD_PMAX, decQuadAbs, decQuadAdd, decQuadAnd, decQuadCanonical,
+    decQuadCompare, decQuadCompareSignal, decQuadCompareTotal, decQuadCompareTotalMag, decQuadCopy,
+    decQuadCopyAbs, decQuadCopyNegate, decQuadCopySign, decQuadDigits, decQuadDivide,
+    decQuadDivideInteger, decQuadFMA, decQuadFromBCD, decQuadFromInt32, decQuadFromString,
+    decQuadFromUInt32, decQuadFromWider, decQuadGetCoefficient, decQuadGetExponent, decQuadInvert,
+    decQuadIsCanonical, decQuadIsFinite, decQuadIsInfinite, decQuadIsInteger, decQuadIsLogical,
+    decQuadIsNaN, decQuadIsNegative, decQuadIsNormal, decQuadIsPositive, decQuadIsSignaling,
+    decQuadIsSignalling, decQuadIsZero, decQuadMinus, decQuadMultiply, decQuadPlus,
+    decQuadQuantize, decQuadReduce, decQuadRemainder, decQuadScaleB, decQuadSubtract,
+    decQuadToInt32, decQuadToIntegralValue, decQuadToString, decQuadToUInt32, decQuadZero,
+};
 use libc::{c_char, c_int, c_uint};
 use std::ffi::{CStr, CString};
 use std::fmt::Debug;
 
-/// Length in bytes of the [DecQuad] union.
+/// Length in bytes of the [`DecQuad`] union.
 pub const DEC_QUAD_BYTES: usize = 16;
 
-/// Maximum length of the [DecQuad] string.
+/// Maximum length of the [`DecQuad`] string.
 pub const DEC_QUAD_STRING: usize = 43;
 
-/// [DecQuad] string buffer.
+/// [`DecQuad`] string buffer.
 pub const DEC_QUAD_STRING_BUFFER: [c_char; DEC_QUAD_STRING] = [0; DEC_QUAD_STRING];
 
-/// [DecQuad] value `0` (zero).
-
+/// [`DecQuad`] value `0` (zero).
 pub const DEC_QUAD_ZERO: DecQuad = {
     #[cfg(target_endian = "little")]
     {
@@ -39,8 +48,7 @@ pub const DEC_QUAD_ZERO: DecQuad = {
     }
 };
 
-/// [DecQuad] value `1` (one).
-
+/// [`DecQuad`] value `1` (one).
 pub const DEC_QUAD_ONE: DecQuad = {
     #[cfg(target_endian = "little")]
     {
@@ -62,8 +70,7 @@ pub const DEC_QUAD_ONE: DecQuad = {
     }
 };
 
-/// [DecQuad] value `2` (two).
-
+/// [`DecQuad`] value `2` (two).
 pub const DEC_QUAD_TWO: DecQuad = {
     #[cfg(target_endian = "little")]
     {
@@ -85,8 +92,7 @@ pub const DEC_QUAD_TWO: DecQuad = {
     }
 };
 
-/// [DecQuad] value `10` (ten).
-
+/// [`DecQuad`] value `10` (ten).
 pub const DEC_QUAD_TEN: DecQuad = {
     #[cfg(target_endian = "little")]
     {
@@ -108,8 +114,7 @@ pub const DEC_QUAD_TEN: DecQuad = {
     }
 };
 
-/// [DecQuad] value `100` (hundred).
-
+/// [`DecQuad`] value `100` (hundred).
 pub const DEC_QUAD_HUNDRED: DecQuad = {
     #[cfg(target_endian = "little")]
     {
@@ -131,8 +136,7 @@ pub const DEC_QUAD_HUNDRED: DecQuad = {
     }
 };
 
-/// [DecQuad] value `1000` (thousand).
-
+/// [`DecQuad`] value `1000` (thousand).
 pub const DEC_QUAD_THOUSAND: DecQuad = {
     #[cfg(target_endian = "little")]
     {
@@ -154,8 +158,7 @@ pub const DEC_QUAD_THOUSAND: DecQuad = {
     }
 };
 
-/// [DecQuad] value `1000000` (million).
-
+/// [`DecQuad`] value `1000000` (million).
 pub const DEC_QUAD_MILLION: DecQuad = {
     #[cfg(target_endian = "little")]
     {
@@ -177,8 +180,7 @@ pub const DEC_QUAD_MILLION: DecQuad = {
     }
 };
 
-/// [DecQuad] value `1000000000` (billion).
-
+/// [`DecQuad`] value `1000000000` (billion).
 pub const DEC_QUAD_BILLION: DecQuad = {
     #[cfg(target_endian = "little")]
     {
@@ -211,21 +213,21 @@ pub union DecQuad {
 }
 
 impl Default for DecQuad {
-    /// The default value for [DecQuad] is positive zero.
+    /// The default value for [`DecQuad`] is positive zero.
     fn default() -> Self {
         DEC_QUAD_ZERO
     }
 }
 
 impl Debug for DecQuad {
-    /// Converts [DecQuad] to a string in the form of hexadecimal bytes separated with spaces.
+    /// Converts [`DecQuad`] to a string in the form of hexadecimal bytes separated with spaces.
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(
             f,
             "[{}]",
             (0..DEC_QUAD_BYTES)
                 .rev()
-                .fold("".to_string(), |s, i| format!("{} {:02X}", s, unsafe {
+                .fold(String::new(), |s, i| format!("{} {:02X}", s, unsafe {
                     self.bytes[i]
                 }))
                 .trim_start()
@@ -237,7 +239,7 @@ impl Debug for DecQuad {
 pub fn dec_quad_abs(dq1: &DecQuad, dc: &mut DecContext) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadAbs(&mut dq, dq1, dc);
+        decQuadAbs(&raw mut dq, dq1, dc);
     }
     dq
 }
@@ -246,7 +248,7 @@ pub fn dec_quad_abs(dq1: &DecQuad, dc: &mut DecContext) -> DecQuad {
 pub fn dec_quad_add(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadAdd(&mut dq, dq1, dq2, dc);
+        decQuadAdd(&raw mut dq, dq1, dq2, dc);
     }
     dq
 }
@@ -255,16 +257,17 @@ pub fn dec_quad_add(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext) -> DecQua
 pub fn dec_quad_and(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadAnd(&mut dq, dq1, dq2, dc);
+        decQuadAnd(&raw mut dq, dq1, dq2, dc);
     }
     dq
 }
 
 /// Safe binding to *decQuadCanonical* function.
+#[must_use]
 pub fn dec_quad_canonical(dq1: &DecQuad) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadCanonical(&mut dq, dq1);
+        decQuadCanonical(&raw mut dq, dq1);
     }
     dq
 }
@@ -273,7 +276,7 @@ pub fn dec_quad_canonical(dq1: &DecQuad) -> DecQuad {
 pub fn dec_quad_compare(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadCompare(&mut dq, dq1, dq2, dc);
+        decQuadCompare(&raw mut dq, dq1, dq2, dc);
     }
     dq
 }
@@ -282,66 +285,73 @@ pub fn dec_quad_compare(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext) -> De
 pub fn dec_quad_compare_signal(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadCompareSignal(&mut dq, dq1, dq2, dc);
+        decQuadCompareSignal(&raw mut dq, dq1, dq2, dc);
     }
     dq
 }
 
 /// Safe binding to *decQuadCompareTotal* function.
+#[must_use]
 pub fn dec_quad_compare_total(dq1: &DecQuad, dq2: &DecQuad) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadCompareTotal(&mut dq, dq1, dq2);
+        decQuadCompareTotal(&raw mut dq, dq1, dq2);
     }
     dq
 }
 
 /// Safe binding to *decQuadCompareTotalMag* function.
+#[must_use]
 pub fn dec_quad_compare_total_mag(dq1: &DecQuad, dq2: &DecQuad) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadCompareTotalMag(&mut dq, dq1, dq2);
+        decQuadCompareTotalMag(&raw mut dq, dq1, dq2);
     }
     dq
 }
 
 /// Safe binding to *decQuadCopy* function.
+#[must_use]
 pub fn dec_quad_copy(dq1: &DecQuad) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadCopy(&mut dq, dq1);
+        decQuadCopy(&raw mut dq, dq1);
     }
     dq
 }
 
 /// Safe binding to *decQuadCopyAbs* function.
+#[must_use]
 pub fn dec_quad_copy_abs(dq1: &DecQuad) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadCopyAbs(&mut dq, dq1);
+        decQuadCopyAbs(&raw mut dq, dq1);
     }
     dq
 }
 
 /// Safe binding to *decQuadCopyNegate* function.
+#[must_use]
 pub fn dec_quad_copy_negate(dq1: &DecQuad) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadCopyNegate(&mut dq, dq1);
+        decQuadCopyNegate(&raw mut dq, dq1);
     }
     dq
 }
 
 /// Safe binding to *decQuadCopySign* function.
+#[must_use]
 pub fn dec_quad_copy_sign(dq1: &DecQuad, dq2: &DecQuad) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadCopySign(&mut dq, dq1, dq2);
+        decQuadCopySign(&raw mut dq, dq1, dq2);
     }
     dq
 }
 
 /// Safe binding to *decQuadDigits* function.
+#[must_use]
 pub fn dec_quad_digits(dq1: &DecQuad) -> c_uint {
     let dq;
     unsafe {
@@ -354,7 +364,7 @@ pub fn dec_quad_digits(dq1: &DecQuad) -> c_uint {
 pub fn dec_quad_divide(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadDivide(&mut dq, dq1, dq2, dc);
+        decQuadDivide(&raw mut dq, dq1, dq2, dc);
     }
     dq
 }
@@ -363,7 +373,7 @@ pub fn dec_quad_divide(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext) -> Dec
 pub fn dec_quad_divide_integer(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadDivideInteger(&mut dq, dq1, dq2, dc);
+        decQuadDivideInteger(&raw mut dq, dq1, dq2, dc);
     }
     dq
 }
@@ -372,17 +382,18 @@ pub fn dec_quad_divide_integer(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext
 pub fn dec_quad_fma(dq1: &DecQuad, dq2: &DecQuad, dq3: &DecQuad, dc: &mut DecContext) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadFMA(&mut dq, dq1, dq2, dq3, dc);
+        decQuadFMA(&raw mut dq, dq1, dq2, dq3, dc);
     }
     dq
 }
 
 /// Safe binding to *decQuadFromBCD* function.
+#[must_use]
 pub fn dec_quad_from_bcd(bcd: &[u8; DEC_QUAD_PMAX], exp: i32, sign: bool) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
         decQuadFromBCD(
-            &mut dq,
+            &raw mut dq,
             exp,
             bcd.as_ptr(),
             if sign { DEC_FLOAT_SIGN } else { 0 },
@@ -392,10 +403,11 @@ pub fn dec_quad_from_bcd(bcd: &[u8; DEC_QUAD_PMAX], exp: i32, sign: bool) -> Dec
 }
 
 /// Safe binding to *decQuadFromInt32* function.
+#[must_use]
 pub fn dec_quad_from_i32(n: i32) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadFromInt32(&mut dq, n);
+        decQuadFromInt32(&raw mut dq, n);
     }
     dq
 }
@@ -419,20 +431,25 @@ pub fn dec_quad_from_i32(n: i32) -> DecQuad {
 // }
 
 /// Safe binding to *decQuadFromString* function.
+///
+/// # Panics
+///
+/// This function panics when string allocation fails.
 pub fn dec_quad_from_string(s: &str, dc: &mut DecContext) -> DecQuad {
     let c_s = CString::new(s).unwrap();
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadFromString(&mut dq, c_s.as_ptr(), dc);
+        decQuadFromString(&raw mut dq, c_s.as_ptr(), dc);
     }
     dq
 }
 
 /// Safe binding to *decQuadFromUInt32* function.
+#[must_use]
 pub fn dec_quad_from_u32(n: u32) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadFromUInt32(&mut dq, n);
+        decQuadFromUInt32(&raw mut dq, n);
     }
     dq
 }
@@ -441,7 +458,7 @@ pub fn dec_quad_from_u32(n: u32) -> DecQuad {
 pub fn dec_quad_from_wider(dq1: &DecQuad, dc: &mut DecContext) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadFromWider(&mut dq, dq1, dc);
+        decQuadFromWider(&raw mut dq, dq1, dc);
     }
     dq
 }
@@ -452,6 +469,7 @@ pub fn dec_quad_get_coefficient(x: &DecQuad, bcd: &mut [u8; DEC_QUAD_PMAX]) -> c
 }
 
 /// Safe binding to *decQuadGetExponent* function.
+#[must_use]
 pub fn dec_quad_get_exponent(x: &DecQuad) -> DecQuad {
     unsafe { decQuadGetExponent(x) }
 }
@@ -460,67 +478,79 @@ pub fn dec_quad_get_exponent(x: &DecQuad) -> DecQuad {
 pub fn dec_quad_invert(dq1: &DecQuad, dc: &mut DecContext) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadInvert(&mut dq, dq1, dc);
+        decQuadInvert(&raw mut dq, dq1, dc);
     }
     dq
 }
 
 /// Safe binding to *decQuadIsCanonical* function.
+#[must_use]
 pub fn dec_quad_is_canonical(dn: &DecQuad) -> bool {
     unsafe { decQuadIsCanonical(dn) == 1 }
 }
 
 /// Safe binding to *decQuadIsFinite* function.
+#[must_use]
 pub fn dec_quad_is_finite(dn: &DecQuad) -> bool {
     unsafe { decQuadIsFinite(dn) == 1 }
 }
 
 /// Safe binding to *decQuadIsInfinite* function.
+#[must_use]
 pub fn dec_quad_is_infinite(dn: &DecQuad) -> bool {
     unsafe { decQuadIsInfinite(dn) == 1 }
 }
 
 /// Safe binding to *decQuadIsInteger* function.
+#[must_use]
 pub fn dec_quad_is_integer(dn: &DecQuad) -> bool {
     unsafe { decQuadIsInteger(dn) == 1 }
 }
 
 /// Safe binding to *decQuadIsLogical* function.
+#[must_use]
 pub fn dec_quad_is_logical(dn: &DecQuad) -> bool {
     unsafe { decQuadIsLogical(dn) == 1 }
 }
 
 /// Safe binding to *decQuadIsNaN* function.
+#[must_use]
 pub fn dec_quad_is_nan(dn: &DecQuad) -> bool {
     unsafe { decQuadIsNaN(dn) == 1 }
 }
 
 /// Safe binding to *decQuadIsNormal* function.
+#[must_use]
 pub fn dec_quad_is_normal(dn: &DecQuad) -> bool {
     unsafe { decQuadIsNormal(dn) == 1 }
 }
 
 /// Safe binding to *decQuadIsNegative* function.
+#[must_use]
 pub fn dec_quad_is_negative(dn: &DecQuad) -> bool {
     unsafe { decQuadIsNegative(dn) == 1 }
 }
 
 /// Safe binding to *decQuadIsPositive* function.
+#[must_use]
 pub fn dec_quad_is_positive(dn: &DecQuad) -> bool {
     unsafe { decQuadIsPositive(dn) == 1 }
 }
 
 /// Safe binding to *decQuadIsSignaling* function.
+#[must_use]
 pub fn dec_quad_is_signaling(dn: &DecQuad) -> bool {
     unsafe { decQuadIsSignaling(dn) == 1 }
 }
 
 /// Safe binding to *decQuadIsSignalling* function.
+#[must_use]
 pub fn dec_quad_is_signalling(dn: &DecQuad) -> bool {
     unsafe { decQuadIsSignalling(dn) == 1 }
 }
 
 /// Safe binding to *decQuadIsZero* function.
+#[must_use]
 pub fn dec_quad_is_zero(dn: &DecQuad) -> bool {
     unsafe { decQuadIsZero(dn) == 1 }
 }
@@ -529,7 +559,7 @@ pub fn dec_quad_is_zero(dn: &DecQuad) -> bool {
 pub fn dec_quad_minus(dn: &DecQuad, dc: &mut DecContext) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadMinus(&mut dq, dn, dc);
+        decQuadMinus(&raw mut dq, dn, dc);
     }
     dq
 }
@@ -538,7 +568,7 @@ pub fn dec_quad_minus(dn: &DecQuad, dc: &mut DecContext) -> DecQuad {
 pub fn dec_quad_multiply(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadMultiply(&mut dq, dq1, dq2, dc);
+        decQuadMultiply(&raw mut dq, dq1, dq2, dc);
     }
     dq
 }
@@ -547,7 +577,7 @@ pub fn dec_quad_multiply(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext) -> D
 pub fn dec_quad_plus(dq1: &DecQuad, dc: &mut DecContext) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadPlus(&mut dq, dq1, dc);
+        decQuadPlus(&raw mut dq, dq1, dc);
     }
     dq
 }
@@ -556,7 +586,7 @@ pub fn dec_quad_plus(dq1: &DecQuad, dc: &mut DecContext) -> DecQuad {
 pub fn dec_quad_quantize(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadQuantize(&mut dq, dq1, dq2, dc);
+        decQuadQuantize(&raw mut dq, dq1, dq2, dc);
     }
     dq
 }
@@ -565,7 +595,7 @@ pub fn dec_quad_quantize(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext) -> D
 pub fn dec_quad_reduce(dq1: &DecQuad, dc: &mut DecContext) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadReduce(&mut dq, dq1, dc);
+        decQuadReduce(&raw mut dq, dq1, dc);
     }
     dq
 }
@@ -574,7 +604,7 @@ pub fn dec_quad_reduce(dq1: &DecQuad, dc: &mut DecContext) -> DecQuad {
 pub fn dec_quad_remainder(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadRemainder(&mut dq, dq1, dq2, dc);
+        decQuadRemainder(&raw mut dq, dq1, dq2, dc);
     }
     dq
 }
@@ -583,7 +613,7 @@ pub fn dec_quad_remainder(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext) -> 
 pub fn dec_quad_scale_b(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadScaleB(&mut dq, dq1, dq2, dc);
+        decQuadScaleB(&raw mut dq, dq1, dq2, dc);
     }
     dq
 }
@@ -592,7 +622,7 @@ pub fn dec_quad_scale_b(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext) -> De
 pub fn dec_quad_subtract(dq1: &DecQuad, dq2: &DecQuad, dc: &mut DecContext) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadSubtract(&mut dq, dq1, dq2, dc);
+        decQuadSubtract(&raw mut dq, dq1, dq2, dc);
     }
     dq
 }
@@ -606,17 +636,18 @@ pub fn dec_quad_to_int32(dq: &DecQuad, dc: &mut DecContext, rounding: u32) -> i3
 pub fn dec_quad_to_integral_value(dq1: &DecQuad, dc: &mut DecContext, rounding: u32) -> DecQuad {
     let mut dq = DEC_QUAD_ZERO;
     unsafe {
-        decQuadToIntegralValue(&mut dq, dq1, dc, rounding);
+        decQuadToIntegralValue(&raw mut dq, dq1, dc, rounding);
     }
     dq
 }
 
 /// Safe binding to *decQuadToString* function.
+#[must_use]
 pub fn dec_quad_to_string(dq1: &DecQuad) -> String {
     unsafe {
         let mut buf = DEC_QUAD_STRING_BUFFER;
-        decQuadToString(dq1, buf.as_mut_ptr() as *mut c_char);
-        CStr::from_ptr(buf.as_ptr() as *const c_char)
+        decQuadToString(dq1, buf.as_mut_ptr().cast::<c_char>());
+        CStr::from_ptr(buf.as_ptr().cast::<c_char>())
             .to_string_lossy()
             .into_owned()
     }
